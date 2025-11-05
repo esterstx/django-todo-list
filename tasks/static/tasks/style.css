@@ -1,0 +1,144 @@
+/* Corpo da página e fonte */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;  /* fundo escuro */
+    color: #e0e0e0;             /* texto claro */
+    padding: 20px;
+}
+
+/* Container centralizado */
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #2b2b2b;  /* container levemente mais claro */
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+/* Formulário de adicionar tarefa */
+.task-form {
+    display: flex;
+    flex-direction: column; /* campos um abaixo do outro */
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-form input[type="text"],
+.task-form textarea,
+.task-form select {
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+    border-color: #555;
+    outline: none;
+}
+
+.task-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #444;
+    color: #e0e0e0;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.task-form button:hover {
+    background-color: #666;
+}
+
+/* Lista de tarefas */
+.task-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.task-list li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #2b2b2b;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: background-color 0.2s;
+    border-left: 5px solid #555; /* cor padrão da categoria */
+}
+
+.task-list li:hover {
+    background-color: #3a3a3a;
+}
+
+/* Tarefas concluídas */
+.task-list li.completed span,
+.task-list li.completed .description,
+.task-list li.completed .category {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+/* Descrição e categoria */
+.description {
+    font-size: 0.9em;
+    color: #ccc;
+    margin: 5px 0;
+}
+
+.category {
+    font-style: italic;
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+/* Cores por categoria usando classes */
+li.trabalho { border-left-color: #ff8c00; }  /* laranja escuro */
+li.estudos { border-left-color: #1e90ff; }  /* azul escuro */
+li.pessoal { border-left-color: #32cd32; }  /* verde escuro */
+li.outro { border-left-color: #888888; }    /* cinza */
+
+.actions a {
+    margin-left: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.actions a.delete {
+    color: #ff4c4c;
+}
+
+.actions a.delete:hover {
+    color: #ff1a1a;
+    transform: scale(1.1);
+}
+
+/* Checkbox estilizado */
+.task-list input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+.task-list input[type="checkbox"]:hover {
+    accent-color: #888;
+}
+.task-list input[type="checkbox"]:checked {
+    accent-color: #32cd32; /* verde escuro quando marcado */
+}

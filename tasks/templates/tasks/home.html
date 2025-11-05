@@ -1,0 +1,48 @@
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        {% load static %}  <!-- necessário para usar arquivos estáticos -->
+        <meta charset="UTF-8">
+        <title>To-Do List</title>
+        <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+    </head>
+    <body>
+        <div class="container">
+            <h1> ✅ Agenda de Tarefas </h1>
+
+            <!-- Formulário para adicionar tarefa -->
+            <form method="POST" class="task-form">
+                {% csrf_token %}
+                {{ form.title }}
+                {{ form.description }}
+                {{ form.category }}
+                <button type="submit">Adicionar</button>
+            </form>
+
+            <!-- Lista de tarefas -->
+            <ul class="task-list">
+                {% for task in tasks %}
+                   <li class="{{ task.category|lower }} {% if task.completed %}completed{% endif %}">
+                        <label>
+                            <input type="checkbox" class="task-checkbox" data-id="{{ task.id }}" {% if task.completed %}checked{% endif %}>
+                            <span>{{ task.title }}</span>
+                        </label>
+                        <p class="description">{{ task.description }}</p>
+                        <p class="category">{{ task.category }}</p>
+
+                        
+                        <div class="actions">
+                            <!-- Botão para deletar -->
+                            <a href="{% url 'delete_task' task.id %}" class="delete">🗑</a>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li>Nenhuma tarefa ainda.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Link para o JS que fará a interatividade -->
+        <script src="{% static 'tasks/main.js' %}"></script>
+    </body>
+    </html>
