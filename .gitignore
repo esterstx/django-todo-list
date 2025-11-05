@@ -1,0 +1,16 @@
+# Ambiente virtual
+venv/
+
+# Arquivos Python compilados
+*.pyc
+__pycache__/
+
+# Banco de dados
+db.sqlite3
+
+# Arquivos de log
+*.log
+
+# Configurações sensíveis
+*.env
+# Arquivos estáticos coletados
