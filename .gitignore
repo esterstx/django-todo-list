@@ -1,16 +1,20 @@
-# Ambiente virtual
-venv/
-
-# Arquivos Python compilados
-*.pyc
+# Python
 __pycache__/
-
-# Banco de dados
-db.sqlite3
-
-# Arquivos de log
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
 *.log
-
-# Configurações sensíveis
-*.env
-# Arquivos estáticos coletados
+db.sqlite3
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
